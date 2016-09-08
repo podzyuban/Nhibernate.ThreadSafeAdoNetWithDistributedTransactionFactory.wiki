@@ -17,4 +17,4 @@ NHibernate settings:
 `<property name="transaction.factory_class">NHibernate.ThreadSafeAdoNetWithDistributedTransactionFactory, NHibernate.ThreadSafeAdoNetDistributedTransactionFactory</property>`
 
 
-nuget package: Nhibernate.ThreadSafeAdoNetWithDistributedTransactionFactory
+nuget package: NHibernate.ThreadSafeAdoNetWithDistributedTransactionFactory
