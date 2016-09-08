@@ -1,8 +1,9 @@
 Welcome to the Nhibernate.ThreadSafeAdoNetWithDistributedTransactionFactory wiki!
 
-
 DTC + Nhibernate. 
+
 Контекст: 
+
 Есть transactionScope и набор транзакций (в database, transaction send to msmq). 
 Сессия nhibernate получает запрос на Commit. 
 По некоторым причинам этот commit может выполняеца очень долго, так долго, что transactionScope начинает откатывать все вложенные транзакции, так как него истек timeout на выполнения операции. 
