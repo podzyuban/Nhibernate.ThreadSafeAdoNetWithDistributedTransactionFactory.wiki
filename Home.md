@@ -1,4 +1,4 @@
-``Welcome to the Nhibernate.ThreadSafeAdoNetWithDistributedTransactionFactory wiki!
+Welcome to the Nhibernate.ThreadSafeAdoNetWithDistributedTransactionFactory wiki!
 
 DTC + Nhibernate.
 
