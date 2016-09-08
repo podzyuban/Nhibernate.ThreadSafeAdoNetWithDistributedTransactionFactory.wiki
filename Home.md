@@ -1,4 +1,4 @@
-Welcome to the Nhibernate.ThreadSafeAdoNetWithDistributedTransactionFactory wiki!
+``Welcome to the Nhibernate.ThreadSafeAdoNetWithDistributedTransactionFactory wiki!
 
 DTC + Nhibernate.
 
@@ -12,4 +12,5 @@ And because of threats"no threate safety" there is an opportunity of collisions,
 And there is a chance (which in the abstract
 is possible but in reallity is hard to make it in synthetic conditions) (but we have reproduced it playing with ResetEvent and operating time of commit and timeout transactionScope) that the background thread receive exception and drop the process.
 
+NHibernate settings:
 `<property name="transaction.factory_class">NHibernate.ThreadSafeAdoNetWithDistributedTransactionFactory, NHibernate.ThreadSafeAdoNetDistributedTransactionFactory</property>`
