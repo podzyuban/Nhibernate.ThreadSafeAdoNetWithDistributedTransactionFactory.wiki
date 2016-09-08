@@ -1,16 +1,13 @@
 Welcome to the Nhibernate.ThreadSafeAdoNetWithDistributedTransactionFactory wiki!
 
-DTC + Nhibernate. 
+DTC + Nhibernate.
 
-Контекст: 
-
-Есть transactionScope и набор транзакций (в database, transaction send to msmq). 
-Сессия nhibernate получает запрос на Commit. 
-По некоторым причинам этот commit может выполняеца очень долго, так долго, что transactionScope начинает откатывать все вложенные транзакции, так как него истек timeout на выполнения операции. 
-Он оповещает вложенный транзакции об этом, вызывая у них метод rollback. Очень часто это выполняеца в другом потоке. 
-Далее он fired event transactionCompleted также в отдельном потоке. 
-На это события nhibernate подписан. 
-Хибернейт получает это уведомления и начинает выполнять свои мероприятия по rollback транзакции. 
-Делает это в другом потоке. В итоге получается два потока, которые работают с одним непотокобезопасным рессурсом (один еще работает с метода Commit, второй - обработчик события TransactionCompleted. 
-И так как сессия nhibernate потоконебезопасна, возможны коллиции, в т.ч. на уровне доступа к коллекциям (один поток ходит по коллекции, другой потом ее модифицирует). 
-И есть вероятность (которая на практики есть, но она чаще все трудновозспроизводима в синтетических условиях (но мы воспроизвели, играя с ResetEvent-ми и временем работы commit-a и timeout transactionScope) того, что фоновый поток получит exception и уронить весь процесс.
+There is transactionScope and a set of transactions (in the database, transaction send to msmq). 
+Nhibernate session receives a request for Commit.
+Sometimes, the commit operation can be executed for a long time, so long that transactionScope starts to roll back all attached transactions, because of timeout to perform the operation has expired.
+It informs about this attached transactions, causing them to rollback method. Often it expires in another thread.
+Hibernet receives this noticies and begin to carry out their activities to rollback the transaction.And it doing this in another threat.
+The result is two streams that works with one "no threat safety" resourse (one of them still working with the Commit, the second - the handler of TransactionCompleted events. 
+And because of threats"no threate safety" there is an opportunity of collisions, including on the level of access to the collections (one thread runs through the collection, the other then it modifies).
+And there is a chance (which in the abstract
+is possible but in reallity is hard to make it in synthetic conditions) (but we have reproduced it playing with ResetEvent and operating time of commit and timeout transactionScope) that the background thread receive exception and drop the process.
