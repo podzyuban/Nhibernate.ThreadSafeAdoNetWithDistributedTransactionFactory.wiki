@@ -15,3 +15,6 @@ is possible but in reallity is hard to make it in synthetic conditions) (but we 
 NHibernate settings:
 
 `<property name="transaction.factory_class">NHibernate.ThreadSafeAdoNetWithDistributedTransactionFactory, NHibernate.ThreadSafeAdoNetDistributedTransactionFactory</property>`
+
+
+nuget package: Nhibernate.ThreadSafeAdoNetWithDistributedTransactionFactory
